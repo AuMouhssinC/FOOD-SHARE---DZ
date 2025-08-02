@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}Food Share DZ{% endblock %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodShare – Share Surplus Food</title>
+    <style>
+        :root {
+            --bg-left: #e7f1d8;
+            --bg-right: #d2e0b6;
+            --form-bg: #e9f3da;
+            --button-color: #5a7d3d;
+            --button-hover: #476531;
+            --text-color: #2f3e2d;
+            --input-bg: #f4f8ed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: "Segoe UI", sans-serif;
+            background-color: var(--bg-left);
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .left {
+            flex: 1;
+            background-color: var(--bg-left);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .left img {
+            width: 140px;
+            margin-bottom: 30px;
+        }
+
+        .left p {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        .right {
+            flex: 1;
+            background-color: var(--bg-right);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 300px;
+            background-color: var(--form-bg);
+            padding: 20px 18px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        form h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 18px;
+            color: var(--text-color);
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 6px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: none;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #333;
+            transition: box-shadow 0.3s;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--button-color);
+        }
+
+        button {
+            margin: 20px auto 0 auto;
+            display: block;
+            background-color: var(--button-color);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--button-hover);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left, .right {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .left img {
+                width: 100px;
+            }
+
+            .form-container {
+                max-width: 100%;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Left Section -->
+        <div class="left">
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="Food Basket">
+            <p>Share your food,<br />share the goodness</p>
+        </div>
+
+        <!-- Right Section -->
+        <div class="right">
+            <div class="form-container">
+                <form method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+
+                    <h2>Add Food Information</h2>
+
+                    <label for="food_name">Food Name</label>
+                    {{ form.title(class="form-control") }}
+
+                    <label for="description">Description</label>
+                    {{ form.description(class="form-control", rows=2) }}
+
+                    <label for="city">City</label>
+                    {{ form.location(class="form-control") }}
+
+                    <label for="food_name">Quantity</label>
+                    {{ form.quantity(class="form-control") }}
+
+                    <label for="expiration">Expiration Date</label>
+                    {{ form.expiry_date(class="form-control") }}
+
+                    <label for="contact">Contact Info</label>
+                    {{ form.contact(class="form-control") }}
+
+                    <label for="image">Optional Image</label>
+                    {{ form.image(class="form-control-file") }}
+
+                    {{ form.submit(class="btn btn-submit") }}
+</form>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
+
+{% endblock %}

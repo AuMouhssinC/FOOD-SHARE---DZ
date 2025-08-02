@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}My Posts | Food Share DZ{% endblock %}
+
+{% block content %}
+<style>
+    .my-posts-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .logout-btn-container {
+        text-align: right;
+        margin-bottom: 20px;
+    }
+
+    .logout-btn {
+        background-color: #2c6e49;
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .logout-btn:hover {
+        background-color: #24523e;
+    }
+
+    .food-card {
+        background-color: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+        overflow: hidden;
+        transition: transform 0.2s;
+        padding: 20px;
+    }
+
+    .food-card:hover {
+        transform: scale(1.01);
+    }
+
+    .food-card-body {
+        padding: 10px;
+    }
+
+    .food-title {
+        color: #2c6e49;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .food-desc {
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    .food-meta {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 15px;
+    }
+
+    .food-meta li {
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    .food-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .food-actions a {
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.3s;
+    }
+
+    .food-actions a.edit {
+        background-color: #88c9bf;
+        color: #fff;
+    }
+
+    .food-actions a.edit:hover {
+        background-color: #6db1a9;
+    }
+
+    .food-actions a.delete {
+        background-color: #e74c3c;
+        color: #fff;
+    }
+
+    .food-actions a.delete:hover {
+        background-color: #c0392b;
+    }
+</style>
+
+<div class="my-posts-container">
+    <div class="logout-btn-container">
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+
+    <h2 style="color:#2c6e49; margin-bottom: 25px;">Your Posted Foods</h2>
+
+    {% if ppf %}
+        {% for food in ppf %}
+            <div class="food-card">
+                <div class="food-card-body">
+                    <h3 class="food-title">{{ food.title }}</h3>
+                    <p class="food-desc">{{ food.description }}</p>
+                    <ul class="food-meta">
+                        <li><strong>Posted by:</strong> {{ food.posted_by }}</li>
+                        <li><strong>Quantity:</strong> {{ food.quantity }}</li>
+                        <li><strong>Location:</strong> {{ food.location }}</li>
+                        <li><strong>Expiry:</strong> {{ food.expiry_date.strftime('%Y-%m-%d') }}</li>
+                        <li><strong>Contact:</strong> {{ food.contact }}</li>
+                    </ul>
+                    <div class="food-actions">
+                        <a href="/post_edit/{{food.id}}" class="edit">Edit</a>
+                        <a href="/delete/{{food.id}}" class="delete">Delete</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="color:#555;">You haven’t posted any food items yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

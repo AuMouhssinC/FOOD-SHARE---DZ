@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="food-page-container">
+  <h2 class="section-title">Available Food Posts</h2>
+
+  {% if food %}
+    <div class="food-card-grid">
+      {% for food in food %}
+        <div class="food-card">
+          <div class="food-card-body">
+            <h3 class="food-title">{{ food.title }}</h3>
+            <p class="food-desc">{{ food.description }}</p>
+            <ul class="food-meta">
+              <li><strong>Posted by:</strong> {{ food.posted_by }}</li>
+              <li><strong>Quantity:</strong> {{ food.quantity }}</li>
+              <li><strong>Location:</strong> {{ food.location }}</li>
+              <li><strong>Expiry:</strong> {{ food.expiry_date.strftime('%Y-%m-%d') }}</li>
+              <li><strong>Contact:</strong> {{ food.contact }}</li>
+            </ul>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-posts">No available food posts at the moment.</p>
+  {% endif %}
+</div>
+
+<style>
+  body {
+    background-color: #f0f7e6;
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  .food-page-container {
+    padding: 80px 20px 40px; /* top spacing leaves room for navbar */
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    text-align: center;
+    color: #2f3e2d;
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .food-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .food-card {
+    background-color: #e9f3da;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  .food-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .food-card-body {
+    padding: 20px;
+  }
+
+  .food-title {
+    color: #476531;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .food-desc {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 12px;
+  }
+
+  .food-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    color: #2f3e2d;
+    line-height: 1.6;
+  }
+
+  .food-meta li strong {
+    color: #3b4f2d;
+  }
+
+  .no-posts {
+    text-align: center;
+    background-color: #f4f8ed;
+    padding: 20px;
+    border-radius: 12px;
+    color: #3b4f2d;
+    max-width: 500px;
+    margin: 40px auto 0;
+    font-size: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 24px;
+    }
+  }
+</style>
+{% endblock %}

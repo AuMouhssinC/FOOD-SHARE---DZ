@@ -1,0 +1,128 @@
+<nav class="custom-navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">🥗 Food Share DZ</a>
+  </div>
+  <div class="nav-center">
+    <ul class="nav-links">
+      <li><a href="/login">Login</a></li>
+      <li><a href="/signup">Signup</a></li>
+      <li><a href="/food_posts">Food Posts</a></li>
+      <li><a href="/add_food">post food</a></li>
+      <li><a href="/PP">personnel page</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <form class="nav-search">
+      <input type="search" placeholder="Search...">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+</nav>
+
+<style>
+  .custom-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-right);
+    padding: 12px 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', sans-serif;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  .nav-center {
+    flex-grow: 1;
+    text-align: center;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: inline-flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.3s;
+  }
+
+  .nav-links li a:hover {
+    background-color: var(--button-color);
+    color: white;
+  }
+
+  .nav-search {
+    display: flex;
+    gap: 6px;
+  }
+
+  .nav-search input {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--input-bg);
+  }
+
+  .nav-search button {
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .nav-search button:hover {
+    background-color: var(--button-hover);
+  }
+
+  @media (max-width: 768px) {
+    .custom-navbar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .nav-center {
+      text-align: left;
+    }
+
+    .nav-links {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .nav-right {
+      width: 100%;
+    }
+
+    .nav-search {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .nav-search input {
+      width: 100%;
+    }
+
+    .nav-search button {
+      width: 100%;
+    }
+  }
+</style>
+

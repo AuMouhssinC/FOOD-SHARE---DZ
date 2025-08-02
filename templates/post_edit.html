@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Edit Food Post | Food Share DZ{% endblock %}
+
+{% block content %}
+<style>
+    .edit-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        background-color: #fefefe;
+    }
+
+    .edit-container h2 {
+        color: #2c6e49;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #222;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background: #f6fef9;
+        font-size: 1rem;
+        color: #222;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #88c9bf;
+        background-color: #fff;
+    }
+
+    .submit-btn {
+        display: block;
+        width: 100%;
+        background-color: #2c6e49;
+        color: white;
+        padding: 12px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        background-color: #24523e;
+    }
+</style>
+
+<div class="edit-container">
+    <h2>Edit Your Food Post</h2>
+    <form method="post">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.title.label }}
+            {{ form.title(class="form-control") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.description.label }}
+            {{ form.description(class="form-control") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.quantity.label }}
+            {{ form.quantity(class="form-control") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.location.label }}
+            {{ form.location(class="form-control") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.expiry_date.label }}
+            {{ form.expiry_date(class="form-control") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.contact.label }}
+            {{ form.contact(class="form-control") }}
+        </div>
+
+        <button type="submit" class="submit-btn">Save Changes</button>
+    </form>
+</div>
+{% endblock %}
